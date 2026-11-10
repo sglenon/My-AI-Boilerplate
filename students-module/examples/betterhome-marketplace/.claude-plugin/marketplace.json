@@ -1,0 +1,13 @@
+{
+  "name": "betterhome-marketplace",
+  "owner": {
+    "name": "BetterHome IT"
+  },
+  "plugins": [
+    {
+      "name": "betterhome-plugin",
+      "source": "./plugins/betterhome-plugin",
+      "description": "BetterHome team plugin: pipeline-triage skill, security-reviewer subagent, hook"
+    }
+  ]
+}

@@ -56,6 +56,7 @@ After installing, start a Claude Code session with `claude` in your project dire
 | `local-setup` | Walk through setting up and running the ai-chat-bot project locally from scratch. Use when a developer asks how to run the project, set up their environment, or get started locally. | **Project-specific** — written for the `ai-chat-bot` project |
 | `multi-plan` | Multi-model collaborative planning workflow. Generates and saves implementation plans without modifying production code. | Generic |
 | `orchestrate` | Coordinates a multi-agent workflow with structured handoffs and a consolidated final report. | Generic |
+| `pipeline-triage` | Triage a failed CI/CD pipeline run: gather logs via read-only `gh run view --log-failed`, classify failure (code/test/flaky/infra/config/secrets), propose minimal fix. Never prints secret values — reports secret names only. | Generic |
 | `plan` | Creates structured implementation plans for complex tasks. Provide requirements, constraints, and references to existing code. | Generic |
 | `product-thinking-plan` | Product-thinking and user-value review for ToucanGrow LMS features. Use before proposing screens, database entities, APIs, or implementation tasks to ensure real user value is established first. | **Project-specific** — written for the ToucanGrow LMS product |
 | `security-reviewer` | Performs dedicated security analysis for pre-PR and pre-merge validation. Specify files to review and security focus areas. | Generic |
@@ -95,6 +96,7 @@ The legacy family includes: `spec-driven-init`, `spec-driven-specify`, `spec-dri
 | `explain-diff-markdown` | Create a rich Markdown and Notion explanation of a code change, diff, branch, commit, or pull request. Use when the user wants a beginner-friendly technical walkthrough with background, intuition, grouped code analysis, diagrams, callouts, and a multiple-choice knowledge check published as a Notion page. | Generic |
 | `system-overview` | Analyze a repository and produce a comprehensive system-overview.md blueprint with architecture, schemas, operational path, security, directory structure, and key files. | Generic |
 | `teach-explain` | Teach code to junior developers with big-picture explanation, syntax deep dive, code context, system design, annotated code, and learning checkpoints. | Generic |
+| `ticket-runbook` | Convert an IT support ticket into a step-by-step runbook draft: extract symptom/env/impact, write numbered steps with commands and verify lines, rollback, escalation path, and final verification. Marks unknowns rather than inventing facts. No secrets or PII in output. | Generic |
 
 ---
 

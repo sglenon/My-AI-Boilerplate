@@ -1,0 +1,64 @@
+# Source: claude-code-facts.md §15 (monitoring-usage.md)
+# OTel environment variables for Claude Code telemetry.
+# Copy this file and set the values for your environment.
+# DO NOT commit real tokens. Use placeholders only here.
+#
+# IMPORTANT: Telemetry vars are ignored in project/local settings files
+# (.claude/settings.json, .claude/settings.local.json).
+# Set these in your shell, in user settings (~/.claude/settings.json),
+# or in managed settings. Never in the project settings file.
+
+# ----------------------------------------------------------------
+# REQUIRED: Enable telemetry
+# ----------------------------------------------------------------
+CLAUDE_CODE_ENABLE_TELEMETRY=1
+
+# ----------------------------------------------------------------
+# TEAM ATTRIBUTE: Tag every metric with your team name.
+# Replace "your-team-name" with the value IT assigned to your team.
+# Format: comma-separated key=value. No spaces around = or ,.
+# ----------------------------------------------------------------
+OTEL_RESOURCE_ATTRIBUTES="department=engineering,team.id=your-team-name,cost_center=eng-000"
+
+# ================================================================
+# OPTION A — Console exporter (local testing, no collector needed)
+# Use this first to confirm telemetry works.
+# Metrics print to your terminal.
+# ================================================================
+OTEL_METRICS_EXPORTER=console
+OTEL_METRIC_EXPORT_INTERVAL=5000
+
+# ================================================================
+# OPTION B — OTLP exporter (production, sends to Grafana/Datadog/etc)
+# Comment out Option A and uncomment this block when ready.
+# ================================================================
+# OTEL_METRICS_EXPORTER=otlp
+# OTEL_LOGS_EXPORTER=otlp
+# OTEL_EXPORTER_OTLP_PROTOCOL=grpc
+# OTEL_EXPORTER_OTLP_ENDPOINT=http://your-collector:4317
+# OTEL_EXPORTER_OTLP_HEADERS="Authorization=Bearer your-token-here"
+# OTEL_METRIC_EXPORT_INTERVAL=60000
+# OTEL_LOGS_EXPORT_INTERVAL=5000
+
+# ----------------------------------------------------------------
+# OPTIONAL: Enable prompt logging (off by default for privacy)
+# Only enable if IT has approved this for your team.
+# ----------------------------------------------------------------
+# OTEL_LOG_USER_PROMPTS=1
+# OTEL_LOG_TOOL_DETAILS=1
+
+# ----------------------------------------------------------------
+# Key metrics to watch (read-only — set by Claude Code automatically)
+# claude_code.cost.usage         — USD spent per session (model, team.id attrs)
+# claude_code.token.usage        — Tokens by type: input, output, cacheRead, cacheCreation
+# claude_code.session.count      — Sessions per team
+# claude_code.lines_of_code.count — Lines added/removed
+# ----------------------------------------------------------------
+
+# ----------------------------------------------------------------
+# Usage in shell:
+#   export $(grep -v '^#' otel-env.sample | xargs)
+#   claude
+# Or source it:
+#   set -a; source otel-env.sample; set +a; claude
+# ----------------------------------------------------------------

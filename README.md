@@ -11,6 +11,7 @@ Work through these guides in order for your first hour with Claude Code.
 1. [docs/GETTING-STARTED.md](docs/GETTING-STARTED.md) — Install Claude Code, start a session, and try your first skill end to end.
 2. [docs/CONCEPTS.md](docs/CONCEPTS.md) — Understand CLAUDE.md, skills, subagents, hooks, and orchestration so you know what each folder does.
 3. [docs/SKILLS-CATALOG.md](docs/SKILLS-CATALOG.md) — Browse every skill in this repo, see which ones are generic and which are project-specific examples.
+4. [docs/curriculum/README.md](docs/curriculum/README.md) — Guided 3-day hands-on course (open `docs/curriculum/ai-assisted-programming-curriculum.html` in a browser). Builds on guides 1–3: writing skills, defining agents, and running the full plan→implement→review loop.
 
 ---
 
