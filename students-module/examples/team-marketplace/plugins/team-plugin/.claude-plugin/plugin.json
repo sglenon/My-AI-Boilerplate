@@ -1,0 +1,8 @@
+{
+  "name": "team-plugin",
+  "description": "Team plugin: pipeline-triage skill, security-reviewer subagent, secrets-blocking hook",
+  "version": "1.0.0",
+  "author": {
+    "name": "Team IT"
+  }
+}

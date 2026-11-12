@@ -1,8 +1,8 @@
-# CLAUDE.md — BetterHome Practice Repo
+# CLAUDE.md — Team Practice Repo
 
 ## About this project
 
-This is a small practice repository for the BetterHome Claude Code enablement series.
+This is a small practice repository for the Claude Code enablement series.
 It is non-production. It has a planted bug and weak tests for training exercises.
 
 ## Build and test

@@ -12,7 +12,7 @@ Run `claude update` and re-check these pages before using them in production.
 
 ### 1. `"Read"` as a hook matcher value
 
-**Location:** `04-T3-fit-your-stack.md` — Hooks section; `examples/hooks/block-secrets.sh`; `90-troubleshooting.md` FAQ.
+**Location:** `07-s2-mcps-connectors.md` — Hooks section; `examples/hooks/block-secrets.sh`; `90-troubleshooting.md` FAQ.
 
 **What is unverified:** Whether `"Read"` works as a `matcher` value in the hook config to intercept Read tool calls.
 
@@ -34,7 +34,7 @@ Run `claude update` and re-check these pages before using them in production.
 
 ### 3. JSON shape of `enabledPlugins` and `extraKnownMarketplaces`
 
-**Location:** `04-T3-fit-your-stack.md` — Plugins section.
+**Location:** `07-s2-mcps-connectors.md` — Plugins section.
 
 **What is unverified:** The exact JSON structure of `enabledPlugins` and `extraKnownMarketplaces` in settings files.
 
@@ -44,7 +44,7 @@ Run `claude update` and re-check these pages before using them in production.
 
 ### 4. Headless JSON output fields beyond the four verified ones
 
-**Location:** `05-T4-scale-safely.md` — step 2 (JSON output).
+**Location:** `08-s2-agents.md` — headless section.
 
 **Verified fields:** `result`, `session_id`, `total_cost_usd`, `structured_output` (with `--json-schema`).
 
@@ -56,7 +56,7 @@ Run `claude update` and re-check these pages before using them in production.
 
 ### 5. "Explore, plan, code, commit" as a named workflow
 
-**Location:** `03-T2-work-with-it.md` — daily loop section.
+**Location:** `05-s1-day-to-day.md` — daily loop section.
 
 **What is unverified:** The docs do not name this four-step sequence as one method. The documented features (plan mode, `/review`, plain-language commit) are verified. Using them in this order is a teaching construct.
 
@@ -66,7 +66,7 @@ Run `claude update` and re-check these pages before using them in production.
 
 ### 6. CI YAML for plugin eval
 
-**Location:** `05-T4-scale-safely.md` — Evals section.
+**Location:** `appendix/05b-T4-otel-evals-golive.md` — Evals section.
 
 **What is unverified:** A CI YAML file for running `claude plugin eval` automatically is not confirmed from a fetched doc page. `claude plugin eval .` and `claude plugin eval . --json` as local commands are stated.
 
@@ -76,7 +76,7 @@ Run `claude update` and re-check these pages before using them in production.
 
 ### 7. Subagent eval grader
 
-**Location:** `05-T4-scale-safely.md` — Evals section.
+**Location:** `appendix/05b-T4-otel-evals-golive.md` — Evals section.
 
 **What is unverified:** The grader type for checking that a subagent was used is likely `tool: Agent`, but this is not confirmed.
 
@@ -86,7 +86,7 @@ Run `claude update` and re-check these pages before using them in production.
 
 ### 8. General prompt-eval docs
 
-**Location:** `05-T4-scale-safely.md` — Evals section.
+**Location:** `appendix/05b-T4-otel-evals-golive.md` — Evals section.
 
 **What is unverified:** Broader prompt-eval documentation beyond the plugin eval feature described in §16 of the fact sheet.
 
@@ -96,7 +96,7 @@ Run `claude update` and re-check these pages before using them in production.
 
 ### 9. Plugin-relative hook path variable
 
-**Location:** `examples/README.md`; `04-T3-fit-your-stack.md` — Plugins section.
+**Location:** `examples/README.md`; `07-s2-mcps-connectors.md` — Hooks section.
 
 **What is unverified:** Whether a plugin-relative path variable exists for use in `hooks/hooks.json` inside a plugin folder. `${CLAUDE_PROJECT_DIR}` is documented. A variable that resolves relative to the plugin folder is not confirmed.
 

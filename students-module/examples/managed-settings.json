@@ -9,7 +9,7 @@
   "allowManagedPermissionRulesOnly": true,
   "allowManagedMcpServersOnly": true,
   "allowedMcpServers": [
-    { "serverUrl": "https://mcp.internal.betterhome.co.za/*" }
+    { "serverUrl": "https://mcp.internal.example.com/*" }
   ],
   "deniedMcpServers": [
     { "serverName": "unapproved-server" }

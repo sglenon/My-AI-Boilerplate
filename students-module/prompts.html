@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Code — Prompts Reference</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #1a1a1a;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --code-bg: #f3f4f6;
+    --accent: #2563eb;
+    --tag-bg: #dbeafe;
+    --tag-fg: #1e40af;
+    --copied-bg: #d1fae5;
+    --copied-fg: #065f46;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f172a;
+      --fg: #e2e8f0;
+      --muted: #94a3b8;
+      --border: #1e293b;
+      --code-bg: #1e293b;
+      --accent: #60a5fa;
+      --tag-bg: #1e3a5f;
+      --tag-fg: #93c5fd;
+      --copied-bg: #064e3b;
+      --copied-fg: #6ee7b7;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--fg);
+    padding: 1rem;
+    max-width: 800px;
+    margin: 0 auto;
+    line-height: 1.5;
+  }
+  header { margin-bottom: 1.5rem; }
+  h1 { font-size: 1.25rem; font-weight: 700; margin-bottom: 0.25rem; }
+  .subtitle { font-size: 0.875rem; color: var(--muted); }
+  .canonical-note {
+    font-size: 0.75rem;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.5rem 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+  section { margin-bottom: 2rem; }
+  h2 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 1rem;
+    padding-bottom: 0.25rem;
+    border-bottom: 1px solid var(--border);
+  }
+  h3 { font-size: 0.9rem; font-weight: 600; margin: 1rem 0 0.5rem; color: var(--muted); }
+  .prompt-card {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 0.75rem;
+    overflow: hidden;
+  }
+  .prompt-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.6rem 0.75rem;
+  }
+  .prompt-meta { flex: 1; min-width: 0; }
+  .prompt-id {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-family: monospace;
+    background: var(--tag-bg);
+    color: var(--tag-fg);
+    border-radius: 4px;
+    padding: 0.1rem 0.4rem;
+    margin-bottom: 0.3rem;
+  }
+  .prompt-context { font-size: 0.8rem; color: var(--muted); }
+  .copy-btn {
+    flex-shrink: 0;
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.3rem 0.6rem;
+    font-size: 0.75rem;
+    cursor: pointer;
+    color: var(--fg);
+    white-space: nowrap;
+    transition: background 0.1s;
+  }
+  .copy-btn:hover { background: var(--code-bg); }
+  .copy-btn.copied {
+    background: var(--copied-bg);
+    color: var(--copied-fg);
+    border-color: var(--copied-bg);
+  }
+  .prompt-code {
+    background: var(--code-bg);
+    padding: 0.6rem 0.75rem;
+    font-family: 'SF Mono', 'Fira Code', 'Courier New', monospace;
+    font-size: 0.82rem;
+    white-space: pre-wrap;
+    word-break: break-word;
+    border-top: 1px solid var(--border);
+  }
+  .confirm { color: #d97706; font-style: italic; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Claude Code — Prompts Reference</h1>
+  <p class="subtitle">Every prompt, grouped by session and exercise. Works on phone.</p>
+</header>
+
+<div class="canonical-note">
+  <strong>Note:</strong> <code>prompts.md</code> is canonical. This page mirrors it. If a prompt changes, update <code>prompts.md</code> first.
+</div>
+
+<section>
+  <h2>Session 1 — Foundations &amp; Day-to-day</h2>
+
+  <h3>Part A — Foundations</h3>
+
+  <h3>Exercise 1: Set up Claude in a repo</h3>
+
+  <div class="prompt-card">
+    <div class="prompt-header">
+      <div class="prompt-meta">
+        <span class="prompt-id">1.A.1a</span>
+        <div class="prompt-context">Check backend and settings sources after login</div>
+      </div>
+      <button class="copy-btn" onclick="copyPrompt(this, '/status')">/status</button>
+    </div>
+    <div class="prompt-code">/status</div>
+  </div>
+
+  <div class="prompt-card">
+    <div class="prompt-header">
+      <div class="prompt-meta">
+        <span class="prompt-id">1.A.1b</span>
+        <div class="prompt-context">First read-only question</div>
+      </div>
+      <button class="copy-btn" onclick="copyPrompt(this, 'What files are in this folder?')">Copy</button>
+    </div>
+    <div class="prompt-code">What files are in this folder?</div>
+  </div>
+
+  <div class="prompt-card">
+    <div class="prompt-header">
+      <div class="prompt-meta">
+        <span class="prompt-id">1.A.1c</span>
+        <div class="prompt-context">Create starter CLAUDE.md</div>
+      </div>
+      <button class="copy-btn" onclick="copyPrompt(this, '/init')">/init</button>
+    </div>
+    <div class="prompt-code">/init</div>
+  </div>
+
+  <div class="prompt-card">
+    <div class="prompt-header">
+      <div class="prompt-meta">
+        <span class="prompt-id">1.A.1d</span>
+        <div class="prompt-context">Test deny rule — should be blocked</div>
+      </div>
+      <button class="copy-btn" onclick="copyPrompt(this, 'Read the file .env')">Copy</button>
+    </div>
+    <div class="prompt-code">Read the file .env</div>
+  </div>
+
+  <div class="prompt-card">
+    <div class="prompt-header">
+      <div class="prompt-meta">
+        <span class="prompt-id">1.A.1e</span>
+        <div class="prompt-context">Test allow rule — should run without prompt</div>
+      </div>
+      <button class="copy-btn" onclick="copyPrompt(this, 'Run the build command')">Copy</button>
+    </div>
+    <div class="prompt-code">Run the build command</div>
+  </div>
+
+  <h3>Exercise 2: Build a knowledge base</h3>
+
+  <div class="prompt-card">
+    <div class="prompt-header">
+      <div class="prompt-meta">
+        <span class="prompt-id">1.A.2a</span>
+        <div class="prompt-context">Invoke system-overview skill (if installed)</div>
+      </div>
+      <button class="copy-btn" onclick="copyPrompt(this, '/system-overview')">/system-overview</button>
+    </div>
+    <div class="prompt-code">/system-overview</div>
+  </div>
+
+  <div class="prompt-card">
+    <div class="prompt-header">
+      <div class="prompt-meta">
+        <span class="prompt-id">1.A.2b</span>
+        <div class="prompt-context">Plain-prompt alternative if skill is not installed</div>
+      </div>
+      <button class="copy-btn" onclick="copyPrompt(this, 'Build a knowledge base of this entire repository. For each module or major folder, write one paragraph describing what it does, what it depends on, and how other parts of the system use it. Save the output to .claude/knowledge-base.md.')">Copy</button>
+    </div>
+    <div class="prompt-code">Build a knowledge base of this entire repository. For each module or major folder, write one paragraph describing what it does, what it depends on, and how other parts of the system use it. Save the output to .claude/knowledge-base.md.</div>
+  </div>
+
+  <div class="prompt-card">
+    <div class="prompt-header">
+      <div class="prompt-meta">
+        <span class="prompt-id">1.A.2c</span>
+        <div class="prompt-context">Follow-up exploration</div>
+      </div>
+      <button class="copy-btn" onclick="copyPrompt(this, 'What are the main entry points of this application and how do they connect?')">Copy</button>
+    </div>
+    <div class="prompt-code">What are the main entry points of this application and how do they connect?</div>
+  </div>
+
+  <div class="prompt-card">
+    <div class="prompt-header">
+      <div class="prompt-meta">
+        <span class="prompt-id">1.A.2d</span>
+        <div class="prompt-context">Correct a wrong claim — fill in [module], [X], [Y]</div>
+      </div>
+      <button class="copy-btn" onclick="copyPrompt(this, 'The [module] does not use [X] — it uses [Y]. Please update the knowledge base.')">Copy</button>
+    </div>
+    <div class="prompt-code">The <span class="confirm">[module]</span> does not use <span class="confirm">[X]</span> — it uses <span class="confirm">[Y]</span>. Please update the knowledge base.</div>
+  </div>
+
+  <h3>Part B — Day-to-day Dev</h3>
+
+  <h3>Exercise 3: Make an app — calculator demo</h3>
+
+  <div class="prompt-card">
+    <div class="prompt-header">
+      <div class="prompt-meta">
+        <span class="prompt-id">1.B.3a</span>
+        <div class="prompt-context">Terminal 1 — plain prompt</div>
+      </div>
+      <button class="copy-btn" onclick="copyPrompt(this, 'Design a calculator app for me.')">Copy</button>
+    </div>
+    <div class="prompt-code">Design a calculator app for me.</div>
+  </div>
+
+  <div class="prompt-card">
+    <div class="prompt-header">
+      <div class="prompt-meta">
+        <span class="prompt-id">1.B.3b</span>
+        <div class="prompt-context">Terminal 2 — plan mode (start with: claude --permission-mode plan)</div>
+      </div>
+      <button class="copy-btn" onclick="copyPrompt(this, 'Design a calculator app for me.')">Copy</button>
+    </div>
+    <div class="prompt-code">Design a calculator app for me.</div>
+  </div>
+
+  <div class="prompt-card">
+    <div class="prompt-header">
+      <div class="prompt-meta">
+        <span class="prompt-id">1.B.3c</span>
+        <div class="prompt-context">Terminal 3 — orchestration</div>
+      </div>
+      <button class="copy-btn" onclick="copyPrompt(this, 'Design and build a calculator app. Use plan mode and sub-agents for each module: one agent for the core logic, one for the UI, one for the tests. Run them in parallel.')">Copy</button>
+    </div>
+    <div class="prompt-code">Design and build a calculator app. Use plan mode and sub-agents for each module: one agent for the core logic, one for the UI, one for the tests. Run them in parallel.</div>
+  </div>
+
+  <div class="prompt-card">
+    <div class="prompt-header">
+      <div class="prompt-meta">
+        <span class="prompt-id">1.B.3d</span>
+        <div class="prompt-context">Terminal 3 alternative — /orchestrate skill</div>
+      </div>
+      <button class="copy-btn" onclick="copyPrompt(this, '/orchestrate Design and build a calculator app with separate modules for core logic, UI, and tests.')">/orchestrate</button>
+    </div>
+    <div class="prompt-code">/orchestrate Design and build a calculator app with separate modules for core logic, UI, and tests.</div>
+  </div>
+
+  <div class="prompt-card">
+    <div class="prompt-header">
+      <div class="prompt-meta">
+        <span class="prompt-id">1.B.3e</span>
+        <div class="prompt-context">Run in each of the three repos after they finish</div>
+      </div>
+      <button class="copy-btn" onclick="copyPrompt(this, 'Explore the calculator repo you just created. How can we improve it?')">Copy</button>
+    </div>
+    <div class="prompt-code">Explore the calculator repo you just created. How can we improve it?</div>
+  </div>
+
+  <h3>Exercise 4: Day-to-day — review, triage, and commit</h3>
+
+  <div class="prompt-card">
+    <div class="prompt-header">
+      <div class="prompt-meta">
+        <span class="prompt-id">1.B.4a</span>
+        <div class="prompt-context">Code review of staged changes</div>
+      </div>
+      <button class="copy-btn" onclick="copyPrompt(this, '/review')">/review</button>
+    </div>
+    <div class="prompt-code">/review</div>
+  </div>
+
+  <div class="prompt-card">
+    <div class="prompt-header">
+      <div class="prompt-meta">
+        <span class="prompt-id">1.B.4b</span>
+        <div class="prompt-context">Plain-language alternative to /review</div>
+      </div>
+      <button class="copy-btn" onclick="copyPrompt(this, 'Review my staged changes.')">Copy</button>
+    </div>
+    <div class="prompt-code">Review my staged changes.</div>
+  </div>
+
+  <div class="prompt-card">
+    <div class="prompt-header">
+      <div class="prompt-meta">
+        <span class="prompt-id">1.B.4g</span>
+        <div class="prompt-context">Apply a specific fix from the review — fill in [describe finding]</div>
+      </div>
+      <button class="copy-btn" onclick="copyPrompt(this, 'Fix the [describe finding] issue.')">Copy</button>
+    </div>
+    <div class="prompt-code">Fix the <span class="confirm">[describe finding]</span> issue.</div>
+  </div>
+
+  <div class="prompt-card">
+    <div class="prompt-header">
+      <div class="prompt-meta">
+        <span class="prompt-id">1.B.4c</span>
+        <div class="prompt-context">Triage the most recent failed CI run</div>
+      </div>
+      <button class="copy-btn" onclick="copyPrompt(this, '/pipeline-triage')">/pipeline-triage</button>
+    </div>
+    <div class="prompt-code">/pipeline-triage</div>
+  </div>
+
+  <div class="prompt-card">
+    <div class="prompt-header">
+      <div class="prompt-meta">
+        <span class="prompt-id">1.B.4d</span>
+        <div class="prompt-context">Triage a specific run — replace [run-id]</div>
+      </div>
+      <button class="copy-btn" onclick="copyPrompt(this, '/pipeline-triage [run-id]')">/pipeline-triage</button>
+    </div>
+    <div class="prompt-code">/pipeline-triage <span class="confirm">[run-id]</span></div>
+  </div>
+
+  <div class="prompt-card">
+    <div class="prompt-header">
+      <div class="prompt-meta">
+        <span class="prompt-id">1.B.4e</span>
+        <div class="prompt-context">Create a commit via Claude</div>
+      </div>
+      <button class="copy-btn" onclick="copyPrompt(this, 'Look at my staged changes and create an appropriate commit.')">Copy</button>
+    </div>
+    <div class="prompt-code">Look at my staged changes and create an appropriate commit.</div>
+  </div>
+
+  <div class="prompt-card">
+    <div class="prompt-header">
+      <div class="prompt-meta">
+        <span class="prompt-id">1.B.4f</span>
+        <div class="prompt-context">Open a pull request</div>
+      </div>
+      <button class="copy-btn" onclick="copyPrompt(this, 'Create a PR for this branch.')">Copy</button>
+    </div>
+    <div class="prompt-code">Create a PR for this branch.</div>
+  </div>
+
+  <div class="prompt-card">
+    <div class="prompt-header">
+      <div class="prompt-meta">
+        <span class="prompt-id">1.B.4h</span>
+        <div class="prompt-context">DevOps: generate a CI workflow</div>
+      </div>
+      <button class="copy-btn" onclick="copyPrompt(this, 'Write a GitHub Actions workflow that runs npm test on every pull request.')">Copy</button>
+    </div>
+    <div class="prompt-code">Write a GitHub Actions workflow that runs npm test on every pull request.</div>
+  </div>
+
+  <div class="prompt-card">
+    <div class="prompt-header">
+      <div class="prompt-meta">
+        <span class="prompt-id">1.B.4i</span>
+        <div class="prompt-context">DevOps: improve an existing workflow</div>
+      </div>
+      <button class="copy-btn" onclick="copyPrompt(this, 'Add a step to cache node_modules in this workflow file.')">Copy</button>
+    </div>
+    <div class="prompt-code">Add a step to cache node_modules in this workflow file.</div>
+  </div>
+
+  <div class="prompt-card">
+    <div class="prompt-header">
+      <div class="prompt-meta">
+        <span class="prompt-id">1.B.4j</span>
+        <div class="prompt-context">DevOps: explain and improve a Dockerfile</div>
+      </div>
+      <button class="copy-btn" onclick="copyPrompt(this, 'Explain what this Dockerfile does and suggest one improvement.')">Copy</button>
+    </div>
+    <div class="prompt-code">Explain what this Dockerfile does and suggest one improvement.</div>
+  </div>
+
+</section>
+
+<section>
+  <h2>Session 2 — AI Systems for Work</h2>
+
+  <h3>Part A — Admin &amp; Repeating Tasks</h3>
+
+  <h3>Exercise 5: Admin work</h3>
+
+  <div class="prompt-card">
+    <div class="prompt-header">
+      <div class="prompt-meta">
+        <span class="prompt-id">2.A.5a</span>
+        <div class="prompt-context">Invoke EOD-updates skill</div>
+      </div>
+      <button class="copy-btn" onclick="copyPrompt(this, '/eod-updates')">/eod-updates</button>
+    </div>
+    <div class="prompt-code">/eod-updates</div>
+  </div>
+
+  <div class="prompt-card">
+    <div class="prompt-header">
+      <div class="prompt-meta">
+        <span class="prompt-id">2.A.5b</span>
+        <div class="prompt-context">Plain-prompt alternative if skill not installed</div>
+      </div>
+      <button class="copy-btn" onclick="copyPrompt(this, 'Write an end-of-day update for the work I did today in this repo. Include: what I changed, what is in progress, and what the next person should know first.')">Copy</button>
+    </div>
+    <div class="prompt-code">Write an end-of-day update for the work I did today in this repo. Include: what I changed, what is in progress, and what the next person should know first.</div>
+  </div>
+
+  <div class="prompt-card">
+    <div class="prompt-header">
+      <div class="prompt-meta">
+        <span class="prompt-id">2.A.5c</span>
+        <div class="prompt-context">Ticket update via MCP — fill in ticket-ID and work description [CONFIRM: MCP connected]</div>
+      </div>
+      <button class="copy-btn" onclick="copyPrompt(this, 'Update ticket [ticket-ID] with a progress note. What I did: [describe work]. Status: in review.')">Copy</button>
+    </div>
+    <div class="prompt-code">Update ticket <span class="confirm">[ticket-ID]</span> with a progress note. What I did: <span class="confirm">[describe work]</span>. Status: in review.</div>
+  </div>
+
+  <div class="prompt-card">
+    <div class="prompt-header">
+      <div class="prompt-meta">
+        <span class="prompt-id">2.A.5d</span>
+        <div class="prompt-context">Ticket update without MCP — copy and paste the output</div>
+      </div>
+      <button class="copy-btn" onclick="copyPrompt(this, 'Write a progress update for a ticket about [describe work]. The fix is in review. What should the update say?')">Copy</button>
+    </div>
+    <div class="prompt-code">Write a progress update for a ticket about <span class="confirm">[describe work]</span>. The fix is in review. What should the update say?</div>
+  </div>
+
+  <div class="prompt-card">
+    <div class="prompt-header">
+      <div class="prompt-meta">
+        <span class="prompt-id">2.A.5e</span>
+        <div class="prompt-context">Handover note</div>
+      </div>
+      <button class="copy-btn" onclick="copyPrompt(this, 'Write a handover note for the work I did today in this repo. Include: what changed, what is still in progress, what the next person should do first, and any gotchas.')">Copy</button>
+    </div>
+    <div class="prompt-code">Write a handover note for the work I did today in this repo. Include: what changed, what is still in progress, what the next person should do first, and any gotchas.</div>
+  </div>
+
+  <div class="prompt-card">
+    <div class="prompt-header">
+      <div class="prompt-meta">
+        <span class="prompt-id">2.A.5f</span>
+        <div class="prompt-context">Visual system diagram</div>
+      </div>
+      <button class="copy-btn" onclick="copyPrompt(this, 'Create a visual diagram of the main components of this system and how they connect. Output as Mermaid markdown.')">Copy</button>
+    </div>
+    <div class="prompt-code">Create a visual diagram of the main components of this system and how they connect. Output as Mermaid markdown.</div>
+  </div>
+
+  <div class="prompt-card">
+    <div class="prompt-header">
+      <div class="prompt-meta">
+        <span class="prompt-id">2.A.5g</span>
+        <div class="prompt-context">Build a custom skill — fill in task description and steps</div>
+      </div>
+      <button class="copy-btn" onclick="copyPrompt(this, 'I want to create a skill for [describe repeating task]. Help me write a SKILL.md for it. The skill should: [describe the steps and output format].')">Copy</button>
+    </div>
+    <div class="prompt-code">I want to create a skill for <span class="confirm">[describe repeating task]</span>. Help me write a SKILL.md for it. The skill should: <span class="confirm">[describe the steps and output format]</span>.</div>
+  </div>
+
+  <div class="prompt-card">
+    <div class="prompt-header">
+      <div class="prompt-meta">
+        <span class="prompt-id">2.A.5h</span>
+        <div class="prompt-context">Test the custom skill — replace [real example input]</div>
+      </div>
+      <button class="copy-btn" onclick="copyPrompt(this, '/my-skill [real example input]')">/my-skill</button>
+    </div>
+    <div class="prompt-code">/my-skill <span class="confirm">[real example input]</span></div>
+  </div>
+
+  <h3>Part B — Systems: MCPs, Connectors, and Agents</h3>
+
+  <h3>Exercise 6: Connectors</h3>
+
+  <div class="prompt-card">
+    <div class="prompt-header">
+      <div class="prompt-meta">
+        <span class="prompt-id">2.B.6a</span>
+        <div class="prompt-context">List connected MCP servers and their tools</div>
+      </div>
+      <button class="copy-btn" onclick="copyPrompt(this, '/mcp')">/mcp</button>
+    </div>
+    <div class="prompt-code">/mcp</div>
+  </div>
+
+  <div class="prompt-card">
+    <div class="prompt-header">
+      <div class="prompt-meta">
+        <span class="prompt-id">2.B.6b</span>
+        <div class="prompt-context">Use a tool from a connected server [CONFIRM what the server exposes]</div>
+      </div>
+      <button class="copy-btn" onclick="copyPrompt(this, 'Show me [what the connected server exposes].')">Copy</button>
+    </div>
+    <div class="prompt-code">Show me <span class="confirm">[what the connected server exposes — confirm with instructor]</span>.</div>
+  </div>
+
+  <div class="prompt-card">
+    <div class="prompt-header">
+      <div class="prompt-meta">
+        <span class="prompt-id">2.B.6e</span>
+        <div class="prompt-context">Linear: read open tickets [CONFIRM: Linear MCP connected]</div>
+      </div>
+      <button class="copy-btn" onclick="copyPrompt(this, 'Show me the open tickets assigned to me in Linear.')">Copy</button>
+    </div>
+    <div class="prompt-code">Show me the open tickets assigned to me in Linear.</div>
+  </div>
+
+  <div class="prompt-card">
+    <div class="prompt-header">
+      <div class="prompt-meta">
+        <span class="prompt-id">2.B.6f</span>
+        <div class="prompt-context">Linear: update a ticket [CONFIRM: Linear MCP connected]</div>
+      </div>
+      <button class="copy-btn" onclick='copyPrompt(this, "Update ticket ENG-456: status is \"In Review\", add a note that the fix is in PR #12.")'>Copy</button>
+    </div>
+    <div class="prompt-code">Update ticket ENG-456: status is "In Review", add a note that the fix is in PR #12.</div>
+  </div>
+
+  <div class="prompt-card">
+    <div class="prompt-header">
+      <div class="prompt-meta">
+        <span class="prompt-id">2.B.6g</span>
+        <div class="prompt-context">Slack: post a message [CONFIRM: Slack MCP connected]</div>
+      </div>
+      <button class="copy-btn" onclick='copyPrompt(this, "Post a message to the #dev-updates channel: \"Auth bug fixed. PR is ready for review.\"")'>Copy</button>
+    </div>
+    <div class="prompt-code">Post a message to the #dev-updates channel: "Auth bug fixed. PR is ready for review."</div>
+  </div>
+
+  <div class="prompt-card">
+    <div class="prompt-header">
+      <div class="prompt-meta">
+        <span class="prompt-id">2.B.6c</span>
+        <div class="prompt-context">Build a minimal MCP server with Claude</div>
+      </div>
+      <button class="copy-btn" onclick="copyPrompt(this, 'Build a minimal MCP server in Python that exposes one tool: get-project-status. The tool reads a JSON file called status.json and returns its contents. Show me the full implementation.')">Copy</button>
+    </div>
+    <div class="prompt-code">Build a minimal MCP server in Python that exposes one tool: get-project-status. The tool reads a JSON file called status.json and returns its contents. Show me the full implementation.</div>
+  </div>
+
+  <div class="prompt-card">
+    <div class="prompt-header">
+      <div class="prompt-meta">
+        <span class="prompt-id">2.B.6d</span>
+        <div class="prompt-context">Extend the MCP server with a write tool</div>
+      </div>
+      <button class="copy-btn" onclick="copyPrompt(this, 'Now add a second tool: update-project-status. It writes a new status to status.json. Include input validation.')">Copy</button>
+    </div>
+    <div class="prompt-code">Now add a second tool: update-project-status. It writes a new status to status.json. Include input validation.</div>
+  </div>
+
+  <h3>Exercise 7: Agents</h3>
+
+  <div class="prompt-card">
+    <div class="prompt-header">
+      <div class="prompt-meta">
+        <span class="prompt-id">2.B.7a</span>
+        <div class="prompt-context">Invoke the agent you created</div>
+      </div>
+      <button class="copy-btn" onclick="copyPrompt(this, 'Use the my-reviewer agent to review src/calculator.js')">Copy</button>
+    </div>
+    <div class="prompt-code">Use the my-reviewer agent to review src/calculator.js</div>
+  </div>
+
+  <div class="prompt-card">
+    <div class="prompt-header">
+      <div class="prompt-meta">
+        <span class="prompt-id">2.B.7b</span>
+        <div class="prompt-context">Alternative mention syntax</div>
+      </div>
+      <button class="copy-btn" onclick='copyPrompt(this, "@\"my-reviewer (agent)\" check src/calculator.js")'>Copy</button>
+    </div>
+    <div class="prompt-code">@"my-reviewer (agent)" check src/calculator.js</div>
+  </div>
+
+  <div class="prompt-card">
+    <div class="prompt-header">
+      <div class="prompt-meta">
+        <span class="prompt-id">2.B.7c</span>
+        <div class="prompt-context">Used in headless command (see 08-s2-agents.md)</div>
+      </div>
+      <button class="copy-btn" onclick="copyPrompt(this, 'Summarise the purpose of this project in two sentences.')">Copy</button>
+    </div>
+    <div class="prompt-code">Summarise the purpose of this project in two sentences.</div>
+  </div>
+
+  <div class="prompt-card">
+    <div class="prompt-header">
+      <div class="prompt-meta">
+        <span class="prompt-id">2.B.7d</span>
+        <div class="prompt-context">Discussion — agent design for Slack AI-news [CONFIRM: Slack MCP details]</div>
+      </div>
+      <button class="copy-btn" onclick="copyPrompt(this, 'Create a simple agent that monitors a Slack channel for AI news and posts a summary every morning. What would it need?')">Copy</button>
+    </div>
+    <div class="prompt-code">Create a simple agent that monitors a Slack channel for AI news and posts a summary every morning. What would it need?</div>
+  </div>
+
+  <div class="prompt-card">
+    <div class="prompt-header">
+      <div class="prompt-meta">
+        <span class="prompt-id">2.B.7e</span>
+        <div class="prompt-context">Brief — headless on Bedrock</div>
+      </div>
+      <button class="copy-btn" onclick="copyPrompt(this, 'Show me how to run this agent headless on Bedrock.')">Copy</button>
+    </div>
+    <div class="prompt-code">Show me how to run this agent headless on Bedrock.</div>
+  </div>
+
+</section>
+
+<script>
+function copyPrompt(btn, text) {
+  navigator.clipboard.writeText(text).then(function() {
+    var original = btn.textContent;
+    btn.textContent = 'Copied';
+    btn.classList.add('copied');
+    setTimeout(function() {
+      btn.textContent = original;
+      btn.classList.remove('copied');
+    }, 1500);
+  }).catch(function() {
+    // Fallback for environments without clipboard API
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    btn.textContent = 'Copied';
+    btn.classList.add('copied');
+    setTimeout(function() {
+      btn.textContent = 'Copy';
+      btn.classList.remove('copied');
+    }, 1500);
+  });
+}
+</script>
+</body>
+</html>

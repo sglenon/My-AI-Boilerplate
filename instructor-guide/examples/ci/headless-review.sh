@@ -27,7 +27,7 @@ set -euo pipefail
 # --bare needs ANTHROPIC_API_KEY (not an OAuth token).
 # Remove --bare if you want skills and hooks to run.
 
-PROMPT="Review this diff for security issues and POPIA violations.
+PROMPT="Review this diff for security issues.
 List each finding with: file, line number, what the problem is, and what to do.
 If no findings, state 'No issues found.'
 Do not suggest changes to the diff — only report findings."

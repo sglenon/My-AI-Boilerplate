@@ -1,5 +1,9 @@
 # 01 — Foundations
 
+**Session 1, Part A — Talk block (~30 min)**
+
+This file is the spoken/read portion of Part A. Lab exercises are in `11-lab-S1.md`.
+
 ---
 
 ## What Claude Code is
@@ -11,240 +15,127 @@ Claude reads your project files, writes code, runs commands, and reports results
 
 **Claude Code is not:**
 - A chat window in a browser.
-- A plugin inside your code editor (though it can work alongside editors).
+- A plugin inside your code editor (though it can sit alongside editors).
 - An automated system that runs without you.
 
 You are always in control.
 Claude proposes changes.
 You review and approve before anything is committed.
 
-**One rule that applies in all sessions:**
-Never paste customer data into a Claude Code prompt.
-This includes names, ID numbers, policy numbers, loan amounts, or any personal information.
-Use dummy data or describe the problem without real values.
-This is a POPIA requirement. See `06-regulated-controls.md`.
+One rule that applies in all sessions: never paste real customer data, credentials, or personal information into a Claude Code prompt. Use dummy data or describe the problem without real values.
 
 ---
 
-## Terminal basics
+## What a CLAUDE.md file is
 
-The terminal is a window where you type commands and press Enter.
+A CLAUDE.md file is a plain Markdown file that tells Claude how to work with your project.
+Claude reads it at the start of every session.
+
+It contains:
+- Build and test commands to use.
+- Team conventions to follow.
+- Restricted paths not to touch.
+
+CLAUDE.md locations (Claude reads all that exist):
+
+| Location | Shared? |
+|----------|---------|
+| `/etc/claude-code/CLAUDE.md` (Linux) | Yes — IT-managed |
+| `~/.claude/CLAUDE.md` | No — your machine |
+| `./CLAUDE.md` or `./.claude/CLAUDE.md` | Yes — commit to repo |
+| `./CLAUDE.local.md` | No — machine-local; add to .gitignore |
+
+Target size: under 200 lines.
+
+There is also an AGENTS.md file. It works the same way but is specifically for subagent instructions. See `91-glossary.md` for the difference.
+
+---
+
+## What skills are
+
+A skill is a file called `SKILL.md` with step-by-step instructions for one task.
+You invoke a skill by typing `/skill-name` in a session.
+Claude reads the skill and follows the steps.
+
+Skills are different from CLAUDE.md:
+- CLAUDE.md gives Claude project context (always loaded).
+- A skill gives Claude step-by-step instructions for one specific task (loaded only when you invoke it).
+
+Skill locations (highest priority first):
+
+1. Enterprise managed folder (IT-controlled, all users)
+2. `~/.claude/skills/<name>/SKILL.md` (personal, your machine)
+3. `.claude/skills/<name>/SKILL.md` (project, committed to repo)
+
+**Examples from this repo:**
+
+This repo has real skills you can reference and invoke today:
+
+| Invoke as | File | What it does |
+|-----------|------|-------------|
+| `/eod-updates` | `study-and-documentation/eod-updates/SKILL.md` | Writes an end-of-day update from your session |
+| `/system-overview` | `study-and-documentation/system-overview/SKILL.md` | Builds a knowledge base summary of a repo |
+| `/pipeline-triage` | `coding-skills/pipeline-triage/SKILL.md` | Triages a failed CI/CD pipeline |
+| `/plan` | `coding-skills/plan/SKILL.md` | Runs spec-driven planning mode |
+| `/orchestrate` | `coding-skills/orchestrate/SKILL.md` | Runs a task with multiple sub-agents in parallel |
+| `/code-review` | `coding-skills/code-review/SKILL.md` | Reviews code for bugs, style, and correctness |
+
+> **Note:** To use skills from `coding-skills/` in your terminal, copy the skill folder into `.claude/skills/` in your project, or add the path to `~/.claude/skills/`.
+> Skills already under `.claude/skills/` (like `/speckit` and its variants) are available immediately.
+
+---
+
+## The terminal and .claude folder
+
+The terminal is a window where you type commands.
 Claude Code runs in the terminal.
 
 Open a terminal:
-- macOS: press Cmd+Space, type `Terminal`, press Enter.
-- Linux: press Ctrl+Alt+T or search for Terminal.
-- Windows: open Windows Terminal or PowerShell. Use WSL2 for full Claude Code support.
+- macOS: Cmd+Space → type `Terminal` → Enter.
+- Linux: Ctrl+Alt+T.
+- Windows: open Windows Terminal (WSL2 required for full Claude Code support).
 
-Navigate to a folder:
-```bash
-cd /path/to/your-repo
+The `.claude` folder in your project holds Claude's configuration:
+
 ```
-
-List files:
-```bash
-ls
-```
-
-Go up one folder:
-```bash
-cd ..
-```
-
-Print the current folder:
-```bash
-pwd
+.claude/
+├── settings.json        # permission rules (commit this)
+├── settings.local.json  # machine-local overrides (do not commit)
+├── skills/              # project skills
+│   └── my-skill/
+│       └── SKILL.md
+└── agents/              # subagents
+    └── my-agent.md
 ```
 
 ---
 
-## Install Claude Code
+## Plan mode
 
-### What it is
+Plan mode is a way to ask Claude to show what it will do before it does it.
+Claude lists the actions it plans to take.
+You review and correct the plan.
+Only then does Claude make changes.
 
-Claude Code installs as a command-line tool named `claude`.
+Three ways to enter plan mode:
 
-### Why it matters at BetterHome
+```bash
+# Option A: start Claude in plan mode
+claude --permission-mode plan
+```
 
-Every developer must have Claude Code installed on their machine before the first session.
+```
+# Option B: type the command in a session
+> /plan describe what you will change before touching any file
+```
 
-### How
+```
+# Option C: press Shift+Tab repeatedly until you see "plan mode on"
+Shift+Tab
+Shift+Tab
+```
 
-1. Open a terminal.
-2. Run the installer:
-   ```bash
-   curl -fsSL https://claude.ai/install.sh | bash
-   ```
-   On Windows PowerShell:
-   ```powershell
-   irm https://claude.ai/install.ps1 | iex
-   ```
-   With Homebrew (macOS, no auto-update):
-   ```bash
-   brew install --cask claude-code
-   ```
-   With npm (Node.js 22+ required; no sudo):
-   ```bash
-   npm install -g @anthropic-ai/claude-code
-   ```
-3. Restart the terminal after install. Or reload your shell:
-   ```bash
-   source ~/.bashrc   # Linux
-   source ~/.zshrc    # macOS
-   ```
-4. Verify:
-   ```bash
-   claude --version
-   ```
-5. Run the health check:
-   ```bash
-   claude doctor
-   ```
-
-### Expected output
-
-`claude --version` prints a version number.
-`claude doctor` prints a summary. All items are green or OK.
-
-### Check yourself
-
-You are done when `claude --version` prints a version number and `claude doctor` shows no errors.
-
----
-
-## Log in
-
-### What it is
-
-Logging in links Claude Code to the BetterHome billing account.
-Claude Code supports three backends (AI providers). You use whichever BetterHome has approved.
-
-### Why it matters at BetterHome
-
-You must use only the approved backend.
-Using a personal account or the wrong backend is not permitted.
-
-### How — Claude plan (Anthropic SSO)
-
-[BACKEND: Claude plan]
-
-1. Navigate to your project folder in the terminal.
-2. Run:
-   ```bash
-   claude
-   ```
-3. A browser tab opens. Choose **Continue with SSO**.
-4. Sign in with your company account.
-5. After login the browser closes and Claude Code starts in the terminal.
-6. Verify:
-   ```bash
-   claude auth status
-   ```
-
-### How — Amazon Bedrock
-
-[BACKEND: Bedrock]
-
-1. Set the required environment variables. Model IDs are examples — check the current model list.
-   ```bash
-   export CLAUDE_CODE_USE_BEDROCK=1
-   export AWS_REGION=us-east-1
-   export AWS_PROFILE=your-profile-name
-   export ANTHROPIC_DEFAULT_OPUS_MODEL='us.anthropic.claude-opus-4-8'
-   export ANTHROPIC_DEFAULT_SONNET_MODEL='us.anthropic.claude-sonnet-4-6'
-   export ANTHROPIC_DEFAULT_HAIKU_MODEL='us.anthropic.claude-haiku-4-5-20251001-v1:0'
-   ```
-2. Log in with the AWS SSO profile:
-   ```bash
-   aws sso login --profile=your-profile-name
-   ```
-3. Run:
-   ```bash
-   claude
-   ```
-4. Verify:
-   ```bash
-   claude auth status
-   ```
-
-Differences on Bedrock: no `/logout` command inside a session; web search is not available; without model pins the `opus` alias uses the newest Opus model, which costs more.
-
-### How — Google Vertex AI
-
-[BACKEND: Vertex]
-
-The official name for this service is Google Cloud Agent Platform (formerly Vertex AI).
-
-1. Set the required environment variables:
-   ```bash
-   gcloud config set project YOUR-PROJECT-ID
-   gcloud services enable aiplatform.googleapis.com
-   gcloud auth application-default login
-   export CLAUDE_CODE_USE_VERTEX=1
-   export CLOUD_ML_REGION=global
-   export ANTHROPIC_VERTEX_PROJECT_ID=YOUR-PROJECT-ID
-   ```
-2. Run:
-   ```bash
-   claude
-   ```
-3. Verify:
-   ```bash
-   claude auth status
-   ```
-   Or inside a session:
-   ```
-   > /status
-   ```
-   Expected: shows `API provider: Google Vertex AI`.
-
-Differences on Vertex: no `/logout` command inside a session; tool search is on by default for newer models (set `ENABLE_TOOL_SEARCH=false` to disable).
-
-### Expected output
-
-`claude auth status` shows your logged-in account without errors.
-
-### Check yourself
-
-You are done when `claude auth status` shows your account name.
-
----
-
-## Ask a read-only question
-
-### What it is
-
-After login, you type a question in Claude Code.
-Claude reads files in the current folder and responds.
-
-### Why it matters at BetterHome
-
-Always start a session with a read-only question.
-Confirm Claude understands the project before you ask it to change anything.
-
-### How
-
-1. Open Claude Code in the project folder:
-   ```bash
-   cd betterhome-practice
-   claude
-   ```
-2. Ask a read-only question:
-   ```
-   > What files are in this folder?
-   ```
-3. Ask Claude to explain a file:
-   ```
-   > Explain what src/calculator.js does.
-   ```
-
-### Expected output
-
-Claude prints a list of files or an explanation. No errors appear.
-
-### Check yourself
-
-You are done when Claude answers a question about a file without errors.
+Use plan mode for any task that touches files you care about.
 
 ---
 
@@ -253,4 +144,4 @@ You are done when Claude answers a question about a file without errors.
 - Claude does not store your code between sessions. Each session starts fresh.
 - Claude does not make decisions for you. You review every suggestion.
 - Claude does not replace developers. It helps developers work faster.
-- Claude can be wrong about what a function does. Always verify its claims by reading the actual file.
+- Claude can be wrong. Always verify its claims by reading the actual file.

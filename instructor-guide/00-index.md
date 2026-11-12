@@ -1,26 +1,32 @@
-# BetterHome Claude Code Enablement — Instructor Guide
+# Claude Code Enablement — Instructor Guide
 
 ## What this guide is
 
-This guide helps Lars teach the BetterHome team to use Claude Code safely.
-It covers four weekly sessions (T1–T4) and two before-T1 modules (Module 1.5 and an optional intro).
+This guide helps you deliver the Claude Code enablement curriculum.
+Two sessions of 2 hours each. Four parts of about 1 hour each.
+Each part can also run as a standalone 1-hour block.
 
 The guide has two layers:
 
-1. **Learn it yourself first.** Each module file has a "Learn it yourself" section.
-   Work through it before you teach. Do not teach a session until every "Check" in that section passes.
-2. **Then teach it.** Each module file has a run sheet and lab instructions.
-   Use the lab instructions as handouts for attendees.
+1. **Learn it yourself first.** Each module file has self-practice steps.
+   Work through them before you teach. Do not teach a session until every check in that section passes.
+2. **Then teach it.** Each module file has a minute-by-minute run sheet and facilitation tips.
+
+The student module lives in `../students-module/`.
+The canonical prompt reference is `../students-module/prompts.html`.
+Do not duplicate that file — link to it.
+
+---
 
 ## How to use this guide
 
-1. Read `01-prep-timeline.md`. Follow the 10-day self-study plan before T1.
+1. Read `01-prep-timeline.md`. Follow the self-study plan before Session 1.
 2. Read each module file in order. Complete the self-practice steps.
-3. Build the practice repo using `02-practice-lab-setup.md`.
+3. Build or verify the practice repo using `02-practice-lab-setup.md`.
 4. The day before each session: re-read the module, re-run the commands, check for updates.
-5. Run `claude update` to get the latest Claude Code version before each session.
+5. Run `claude update` before each session.
 
-> **Check docs again the day before each session; run `claude update`.**
+---
 
 ## File list
 
@@ -28,64 +34,57 @@ The guide has two layers:
 
 | File | Contents |
 |------|----------|
-| `00-index.md` | This file. What the guide is, how to use it. |
-| `01-prep-timeline.md` | 10-day self-study plan. Per-session prep (1 week, 1 day, 1 hour before). |
-| `02-practice-lab-setup.md` | How to build the practice repo on GitHub. |
-| `90-troubleshooting-faq.md` | Common errors across all sessions. Attendee Q&A. |
-| `91-glossary.md` | All terms used in the curriculum and guide. |
-| `92-claude-code-facts.md` | Verified fact sheet. Commands, flags, file paths, config keys. |
+| `00-index.md` | This file |
+| `01-prep-timeline.md` | Self-study plan; per-session prep checklist |
+| `02-practice-lab-setup.md` | How to build the practice repo |
+| `90-troubleshooting-faq.md` | Common errors; attendee Q&A |
+| `91-glossary.md` | All terms |
+| `92-claude-code-facts.md` | Verified fact sheet |
 
-### Session modules
+### Session run sheets
 
-| File | Session | Length |
-|------|---------|--------|
-| `10-module-1.5-connectors.md` | Module 1.5 — Enabling connectors (IT only) | 60 min |
-| `11-intro-claude-code.md` | Optional intro — Intro to Claude Code | 90 min |
-| `20-T1-set-it-up.md` | T1 — Set it up properly | 90 min |
-| `21-T2-work-with-it.md` | T2 — Work with it well | 90 min |
-| `22-T3-fit-your-stack.md` | T3 — Fit it to your stack | 90 min |
-| `23-T4-scale-safely.md` | T4 — Scale it safely | 90 min |
+| File | Session | Total length |
+|------|---------|-------------|
+| `10-s1-foundations-day-to-day.md` | Session 1 — Foundations & Day-to-day | 2 hours (2 × 60 min parts) |
+| `11-s2-systems.md` | Session 2 — AI Systems for Work | 2 hours (2 × 60 min parts) |
 
 ### Examples
 
 | File | Used in |
 |------|---------|
-| `examples/settings.json` | T1 — permission baseline |
-| `examples/managed-settings.json` | Module 1.5, T1 — managed settings with MCP restrictions |
-| `examples/CLAUDE.md.sample` | T1 — starter CLAUDE.md for practice repo |
-| `examples/hooks/block-secrets.sh` | T3 — blocking hook |
-| `examples/hooks/settings-hooks.json` | T3 — hook config |
-| `examples/subagents/security-reviewer.md` | T3 — review subagent |
-| `examples/skills/pipeline-triage/SKILL.md` | T3 — pipeline triage skill |
-| `examples/betterhome-marketplace/` | T3, T4 — marketplace + plugin skeleton (plugin.json, skill, subagent, hook, evals) |
-| `examples/ci/claude-review.yml` | T4 — GitHub Actions workflow |
-| `examples/ci/headless-review.sh` | T4 — headless shell wrapper |
-| `examples/otel/otel-env.sample` | T4 — OTel environment variables |
-| `examples/go-live-checklist.md` | T4 — governance go-live checklist |
+| `examples/settings.json` | S1 Part A — permission baseline |
+| `examples/managed-settings.json` | S1 Part A — managed settings |
+| `examples/CLAUDE.md.sample` | S1 Part A — starter CLAUDE.md |
+| `examples/hooks/block-secrets.sh` | S2 Part B — blocking hook |
+| `examples/hooks/settings-hooks.json` | S2 Part B — hook config |
+| `examples/subagents/security-reviewer.md` | S2 Part B — review subagent |
+| `examples/skills/pipeline-triage/SKILL.md` | S1 Part B — pipeline triage skill |
+| `examples/team-marketplace/` | S2 Part B — marketplace and plugin skeleton |
+| `examples/ci/claude-review.yml` | S2 Part B — GitHub Actions workflow |
+| `examples/ci/headless-review.sh` | S2 Part B — headless shell wrapper |
+| `examples/otel/otel-env.sample` | Appendix — OTel environment variables |
+| `examples/go-live-checklist.md` | Appendix — governance checklist |
 | `examples/README.md` | All — source notes for JSON files |
+
+---
 
 ## Legend
 
-### `[BACKEND: Claude plan | Bedrock | Vertex]`
-
-Some steps are different depending on which backend BetterHome uses.
-This is not decided yet. The guide shows all three options.
-Choose the right one when the backend is confirmed.
-
-### `UNVERIFIED — confirm in docs`
-
-This mark means the guide could not confirm a fact from official documentation at writing time.
-Do not teach anything marked UNVERIFIED until you have confirmed it yourself.
-Add confirmed facts to your own notes.
-
-The source fact sheet (`92-claude-code-facts.md`) also uses `UNVERIFIED` marks.
-
 ### `[CONFIRM: ...]`
 
-Used in lab exercises where the attendee needs information not given in the exercise (host names, ticket IDs, etc.).
+Instructor must supply the actual value before the session — backend URL, MCP server, internal system name, etc.
 
-## Check docs again the day before each session; run `claude update`
+### `UNVERIFIED`
 
-Claude Code changes frequently. Commands, flags, and file paths can change between versions.
-The fact sheet in `92-claude-code-facts.md` was verified on 2026-11-06.
+Fact not confirmed in official docs. Do not teach until confirmed. See `92-claude-code-facts.md`.
+
+### `[BACKEND: Claude plan | Bedrock | Vertex]`
+
+Steps differ by backend. Confirm which backend attendees use before each session.
+
+---
+
+## Check docs the day before each session; run `claude update`
+
+Claude Code changes frequently. The fact sheet in `92-claude-code-facts.md` was verified on 2026-11-06.
 Always check the official docs before teaching.

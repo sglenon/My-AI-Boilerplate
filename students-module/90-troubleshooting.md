@@ -110,7 +110,7 @@ UNVERIFIED as a named workflow — confirm in docs.
 No. Claude can be wrong about what a function does, and it can introduce bugs. That is why you verify claims and review before merge.
 
 **Q: Can Claude approve its own PR?**
-At BetterHome, a named human must approve every merge. Claude can open the PR, but a human must review and click Approve. This is the NCA/FSCA control.
+In a regulated team, this may be a compliance control. A named human must approve every merge. Claude can open the PR, but a human must review and click Approve.
 
 **Q: What is the difference between headless mode and the daily loop?**
 The daily loop is interactive — you chat with Claude. Headless mode is automated — a script or CI pipeline runs Claude without a human. The flag is `-p`; there is no keyboard.

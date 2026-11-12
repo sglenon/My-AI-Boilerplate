@@ -1,16 +1,17 @@
 # 10 — Practice Repo
 
-The practice repo is a small Node.js project.
-You use it in all four sessions.
-IT or your instructor provides the GitHub URL.
+The practice repo is a small Node.js project used in exercises where you need a repo with known bugs, dummy credentials, and working tests.
+
+Your instructor provides the GitHub URL.
+
+[CONFIRM: practice repo URL from instructor]
 
 ---
 
-## What it is
+## What it contains
 
-The practice repo contains:
 - `src/calculator.js` — a calculator module
-- `src/auth.js` — an authentication module
+- `src/auth.js` — an authentication module with a planted bug
 - `src/formatter.js` — a formatting module
 - Test files for each module
 - A `.env` file with dummy values (not real credentials)
@@ -18,30 +19,21 @@ The practice repo contains:
 - A `.claude/settings.json` with baseline permission rules
 - A `CLAUDE.md` with build and test commands
 
-It is non-production. The files exist so you can test deny rules, hooks, and review subagents.
+It is non-production. The files exist so you can test deny rules, hooks, and review subagents without touching real data.
 
 ---
 
-## Step 1 — Clone the repo
-
-[CONFIRM: practice repo URL]
+## Clone and set up
 
 ```bash
-git clone <URL-from-instructor>
-cd betterhome-practice
-```
-
----
-
-## Step 2 — Install dependencies
-
-```bash
+git clone [CONFIRM: URL from instructor]
+cd [repo-folder]
 npm install
 ```
 
 ---
 
-## Step 3 — Confirm tests pass
+## Confirm tests pass
 
 ```bash
 npm test
@@ -59,7 +51,7 @@ If you see a different number, tell your instructor before continuing.
 
 ---
 
-## Step 4 — Confirm .env and secrets/ exist
+## Confirm .env and secrets/ exist
 
 ```bash
 ls -la .env
@@ -67,8 +59,20 @@ ls secrets/
 ```
 
 Expected: `.env` exists. `secrets/` exists and contains files.
+These files have dummy values only. They are there so you can test deny rules.
 
-These files have dummy values only. They are there so you can test deny rules and hooks.
+---
+
+## Confirm Claude can open it
+
+```bash
+claude
+```
+```
+> What files are in this folder?
+```
+
+Expected: Claude lists the files without errors.
 
 ---
 
@@ -77,8 +81,4 @@ These files have dummy values only. They are there so you can test deny rules an
 - `npm test` shows `5 passed`.
 - `.env` exists.
 - `secrets/` exists.
-- You can open the repo in Claude Code:
-  ```bash
-  claude
-  ```
-  And ask a read-only question without errors.
+- Claude can answer a read-only question about the repo.

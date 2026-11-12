@@ -1,8 +1,0 @@
-{
-  "name": "betterhome-plugin",
-  "description": "BetterHome team plugin: pipeline-triage skill, security-reviewer subagent, secrets-blocking hook",
-  "version": "1.0.0",
-  "author": {
-    "name": "BetterHome IT"
-  }
-}

@@ -1,0 +1,13 @@
+{
+  "name": "team-marketplace",
+  "owner": {
+    "name": "Team IT"
+  },
+  "plugins": [
+    {
+      "name": "team-plugin",
+      "source": "./plugins/team-plugin",
+      "description": "Team plugin: pipeline-triage skill, security-reviewer subagent, hook"
+    }
+  ]
+}

@@ -25,8 +25,7 @@ This glossary extends the curriculum glossary. It adds terms used in the instruc
 | OpenTelemetry | A standard way to collect usage and cost data |
 | Eval | A test of an AI agent with known inputs and expected outputs |
 | Go-live gates | Checks an agent must pass before real use: owner assigned, outputs reviewed, checks automated, shadow test done, gradual rollout planned |
-| POPIA / NCA / FSCA | South African data-protection law / National Credit Act / financial-sector regulator |
-| UK GDPR / FCA | UK data-protection law / UK financial regulator (relevant if HLPartnership is in scope) |
+| Regulated terms | Jurisdiction-specific laws and regulators — see student `appendix/06-regulated-controls.md` |
 
 ---
 
